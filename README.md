@@ -9,6 +9,10 @@ Read-only **Polymarket CLOB V2** MCP server and CLI. No API keys, no wallet, no 
 
 [Landing page](https://quixilver777.github.io/polyv2-mcp/) · [PolyV2 Quant Kit checkout](https://polyv2-checkout.revenue-agent-jw.workers.dev)
 
+[![polyv2-mcp MCP server](https://glama.ai/mcp/servers/QuiXilver777/polyv2-mcp/badges/score.svg)](https://glama.ai/mcp/servers/QuiXilver777/polyv2-mcp)
+
+Listed on [Glama](https://glama.ai/mcp/servers/QuiXilver777/polyv2-mcp), where you can browse this server's tools and quality score.
+
 ## Install
 
 ```bash
