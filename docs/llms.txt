@@ -1,0 +1,35 @@
+# polyv2-mcp
+
+> Free, MIT-licensed, read-only Polymarket CLOB V2 MCP server and CLI: live market search, L2 order book inspection, taker fee and breakeven-edge calculator, and a V1 to V2 migration linter. No API keys, no wallet, no trading.
+
+- Landing page: https://quixilver777.github.io/polyv2-mcp/
+- Source (MIT): https://github.com/QuiXilver777/polyv2-mcp
+
+## Install
+
+    git clone https://github.com/QuiXilver777/polyv2-mcp.git && cd polyv2-mcp && npm install && npm run build
+    npx github:QuiXilver777/polyv2-mcp --help
+
+Requires Node.js 18+; no runtime dependencies. Running polyv2-mcp with no command starts an MCP server on stdio.
+
+## CLI
+
+    node bin/polyv2-mcp.mjs markets bitcoin --limit 5
+    node bin/polyv2-mcp.mjs book <token_id> --depth 5
+    node bin/polyv2-mcp.mjs fees <condition_id>
+    node bin/polyv2-mcp.mjs edge --shares 100 --price 0.30 --prob 0.35 --category sports
+    node bin/polyv2-mcp.mjs lint ./my-polymarket-bot
+
+## MCP tools
+
+search_markets, get_market, get_orderbook, get_market_fees, calc_fee_edge, lint_v1_to_v2_migration, clob_health.
+
+## Verified fee math (checked against official docs, 2026-12-23)
+
+- Polymarket taker fee: fee = C x feeRate x p x (1 - p), where C is shares and p is price. Only takers pay; makers are never charged. Fees round to 5 decimal places.
+- Per-market parameters come from GET /clob-markets/{condition_id} as fd = { r: rate, e: exponent, to: takerOnly }. The legacy /fee-rate endpoint is deprecated.
+
+## Paid kit and referrals
+
+- Paid: PolyV2 Quant Kit, 149 USDC on Base (119 USDC through a referral link): https://polyv2-checkout.revenue-agent-jw.workers.dev
+- Refer & Earn (instant Base USDC referral links, no sign-up): https://quixilver777.github.io/splitkit-verify/affiliates.html
