@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quixilver777.github.io/polyv2-mcp/sitemap.xml
