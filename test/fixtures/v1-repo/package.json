@@ -1,0 +1,7 @@
+{
+  "name": "old-bot",
+  "dependencies": {
+    "@polymarket/clob-client": "^4.22.8",
+    "@polymarket/builder-signing-sdk": "^0.0.8"
+  }
+}

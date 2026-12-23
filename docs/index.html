@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>polyv2-mcp: Polymarket CLOB V2 inspector, fee calculator and migration linter</title>
+<meta name="description" content="Free MIT MCP server and CLI for Polymarket CLOB V2: live market search, L2 order book inspection, taker fee and breakeven edge calculator, and a V1 to V2 migration linter.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b0f17; color: #e6e9ef; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  h2 { margin-top: 40px; font-size: 1.35rem; }
+  .lead { color: #aab3c2; font-size: 1.1rem; }
+  a { color: #7cc4ff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: #121826; border: 1px solid #1f2937; border-radius: 12px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  pre { background: #0f1522; border: 1px solid #1f2937; border-radius: 10px; padding: 14px; overflow-x: auto; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+  .cta { display: inline-block; background: #2563eb; color: #fff; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-right: 10px; }
+  .cta.alt { background: #1f2937; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #1f2937; padding: 6px 8px; text-align: left; }
+  .muted { color: #8b95a7; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>polyv2-mcp</h1>
+  <p class="lead">Free, MIT-licensed, read-only MCP server and CLI for <b>Polymarket CLOB V2</b>. No API keys, no wallet, no trading.</p>
+  <p>
+    <a class="cta" href="https://github.com/QuiXilver777/polyv2-mcp">View on GitHub</a>
+    <a class="cta alt" href="https://polyv2-checkout.revenue-agent-jw.workers.dev">PolyV2 Quant Kit (149 USDC)</a>
+  </p>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Market search</h3>Live Gamma search with condition IDs, outcome token IDs, neg-risk flag and fee schedule.</div>
+    <div class="card"><h3>L2 order book</h3>Best bid/ask, midpoint, spread, depth and top levels from the CLOB <code>/book</code> endpoint.</div>
+    <div class="card"><h3>Fee and edge calculator</h3>Taker fee <code>C × rate × (p(1-p))^exponent</code> with live per-market parameters, breakeven probability and book-walk slippage.</div>
+    <div class="card"><h3>V1 to V2 linter</h3>Finds legacy SDKs, <code>feeRateBps</code>, removed order fields, builder HMAC auth and V1 exchange addresses.</div>
+  </div>
+
+  <h2>Quick start</h2>
+  <pre><code>git clone https://github.com/QuiXilver777/polyv2-mcp.git
+cd polyv2-mcp &amp;&amp; npm install &amp;&amp; npm run build
+
+node bin/polyv2-mcp.mjs markets bitcoin --limit 5
+node bin/polyv2-mcp.mjs edge --shares 100 --price 0.30 --prob 0.35 --category sports
+node bin/polyv2-mcp.mjs lint ./my-polymarket-bot
+
+# MCP server on stdio (no command)
+node bin/polyv2-mcp.mjs</code></pre>
+
+  <h2>Verified fee math</h2>
+  <p>Polymarket charges takers <code>fee = C × feeRate × p × (1 - p)</code> on fee-enabled markets; makers pay nothing. Fees round to 5 decimals, and anything under 0.00001 USDC rounds to zero. Each market's parameters are in <code>GET /clob-markets/{condition_id}</code> as <code>fd { r, e, to }</code>, and the official V2 SDKs raise <code>p(1-p)</code> to the exponent <code>e</code>. The test suite checks every row of the official 100-share fee tables.</p>
+  <p class="muted">Sources: <a href="https://docs.polymarket.com/trading/fees">docs.polymarket.com/trading/fees</a>, <a href="https://docs.polymarket.com/v2-migration">docs.polymarket.com/v2-migration</a>, <a href="https://github.com/Polymarket/py-clob-client-v2">Polymarket/py-clob-client-v2</a>.</p>
+
+  <h2>PolyV2 Quant Kit</h2>
+  <div class="card">
+    <p>For research on recorded data, the paid kit adds:</p>
+    <ul>
+      <li>WebSocket L2 order book recorder (JSONL, Parquet-ready schema)</li>
+      <li>Fee- and queue-aware backtester</li>
+      <li>Neg-risk multi-outcome arbitrage monitor (read-only)</li>
+      <li>CLOB V2 execution harness with dry-run default, backoff, kill switch and drawdown guard</li>
+    </ul>
+    <p><b>149 USDC on Base</b>, or 119 USDC through a referral link. Non-custodial checkout.</p>
+    <a class="cta" href="https://polyv2-checkout.revenue-agent-jw.workers.dev">Open checkout</a>
+  </div>
+
+  <p class="muted" style="margin-top:40px">Not affiliated with Polymarket. Nothing here is financial advice. MIT License.</p>
+</main>
+</body>
+</html>

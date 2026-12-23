@@ -1,0 +1,45 @@
+{
+  "name": "polyv2-mcp",
+  "version": "1.0.0",
+  "description": "Read-only Polymarket CLOB V2 MCP server and CLI: live market search, L2 order book inspection, taker fee and breakeven-edge calculator, and a V1 to V2 migration linter.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "polyv2-mcp": "bin/polyv2-mcp.mjs"
+  },
+  "main": "dist/tools.js",
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test test/*.test.mjs",
+    "prepack": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "polymarket",
+    "clob-v2",
+    "mcp",
+    "prediction-markets",
+    "orderbook",
+    "migration",
+    "fees",
+    "quant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuiXilver777/polyv2-mcp.git"
+  },
+  "homepage": "https://quixilver777.github.io/polyv2-mcp/",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.1.2"
+  }
+}

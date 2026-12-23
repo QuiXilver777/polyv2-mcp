@@ -1,0 +1,4 @@
+{
+  "name": "new-bot",
+  "dependencies": { "@polymarket/clob-client-v2": "^1.3.2" }
+}

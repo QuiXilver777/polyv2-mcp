@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install
+      - run: npm test
+      - run: node bin/polyv2-mcp.mjs lint test/fixtures/v2-repo
+      - name: V1 fixture must fail lint
+        run: |
+          if node bin/polyv2-mcp.mjs lint test/fixtures/v1-repo; then
+            echo "expected lint to fail on V1 fixtures"; exit 1
+          fi
