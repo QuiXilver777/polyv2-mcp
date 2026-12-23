@@ -126,7 +126,33 @@ export function inspectBook(b, depth = 5) {
 export async function getClobMarketInfo(conditionId, fetchImpl) {
     if (!/^0x[0-9a-fA-F]{64}$/.test(conditionId))
         throw new Error("condition_id must be a 0x-prefixed 32-byte hex string");
-    const d = await getJson(`${CLOB}/clob-markets/${conditionId}`, fetchImpl);
+    let d;
+    let lastErr;
+    for (let i = 0; i < 3; i++) {
+        try {
+            d = await getJson(`${CLOB}/clob-markets/${conditionId}`, fetchImpl);
+            lastErr = undefined;
+            break;
+        }
+        catch (e) {
+            lastErr = e;
+            if (!(e instanceof ApiError) || e.status !== 404)
+                throw e;
+            await new Promise(r => setTimeout(r, 400 * (i + 1)));
+        }
+    }
+    if (lastErr) {
+        // Observed 2026-12-23: /clob-markets intermittently returns 404 "market not found" for valid markets.
+        // Fall back to Gamma, which carries the same fee schedule.
+        const g = await getJson(`${GAMMA}/markets?condition_ids=${conditionId}`, fetchImpl);
+        const m = Array.isArray(g) ? g[0] : g;
+        if (!m)
+            throw lastErr;
+        const fs = m.feesEnabled !== false && m.feeSchedule ? { r: m.feeSchedule.rate, e: m.feeSchedule.exponent, to: m.feeSchedule.takerOnly } : undefined;
+        const toks = parseMaybeJsonArray(m.clobTokenIds);
+        const outs = parseMaybeJsonArray(m.outcomes);
+        d = { c: m.conditionId, t: toks.map((t, i) => ({ t, o: outs[i] ?? String(i) })), mts: m.orderPriceMinTickSize, mos: m.orderMinSize, fd: fs, tbf: m.takerBaseFee, rfqe: m.rfqEnabled, v: "gamma-fallback" };
+    }
     const fd = d.fd && d.fd.r !== null && d.fd.r !== undefined ? { rate: Number(d.fd.r), exponent: Number(d.fd.e ?? 0), takerOnly: d.fd.to !== false } : null;
     return {
         conditionId: d.c ?? conditionId,
