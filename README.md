@@ -1,5 +1,7 @@
 # polyv2-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-quixilver777-polyv2-mcp-9746db4f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-quixilver777-polyv2-mcp-9746db4f)
+
 Read-only **Polymarket CLOB V2** MCP server and CLI. No API keys, no wallet, no trading.
 
 - **Market search**: live Gamma market search with condition IDs, outcome token IDs, neg-risk flag and fee schedule.
